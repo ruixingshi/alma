@@ -514,7 +514,7 @@ struct MessageMetadata: Sendable, Equatable {
     var reactions: [MessageReaction]
     var raw: JSONValue
 
-    /// The skills picked with `/` in the desktop composer
+    /// The skills picked with `/` in the composer
     /// (`metadata.slashSelectedSkills`): their `<name>` tokens in the text
     /// show as skill chips, as desktop's segmentUserText does.
     var slashSelectedSkills: Set<String> {
@@ -568,7 +568,7 @@ struct ChatMessage: Identifiable, Sendable, Equatable {
         createdAt = Date.fromISO(json["createdAt"]?.string) ?? Date.fromISO(json["timestamp"]?.string) ?? Date()
     }
 
-    init(optimisticId: String, threadId: String, text: String, files: [(mediaType: String, dataURL: String, filename: String)], replyTo: ReplyTo? = nil, voice: VoiceNote? = nil) {
+    init(optimisticId: String, threadId: String, text: String, files: [(mediaType: String, dataURL: String, filename: String)], replyTo: ReplyTo? = nil, voice: VoiceNote? = nil, skills: [NamedSkill] = []) {
         id = optimisticId
         self.threadId = threadId
         role = .user
@@ -582,6 +582,7 @@ struct ChatMessage: Identifiable, Sendable, Equatable {
         if let replyTo { meta["replyTo"] = replyTo.json }
         if let cite = replyTo?.cite { meta["cite"] = cite.json }
         if let voice { meta["voice"] = voice.json }
+        if !skills.isEmpty { meta["slashSelectedSkills"] = .array(skills.map(\.json)) }
         metadata = MessageMetadata(.object(meta))
         createdAt = Date()
     }

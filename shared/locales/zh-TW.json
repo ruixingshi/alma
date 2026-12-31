@@ -840,6 +840,7 @@
             "title": "技能",
             "auto": "自動",
             "autoDesc": "讓 Alma 根據你的訊息自動選擇最相關的技能。",
+            "pickedDesc": "整個對話只用勾選的技能。只想用一次，就在訊息裡輸入 / 點名。",
             "selectAll": "全選",
             "clearAll": "全不選",
             "bundled": "內建技能",
@@ -1468,6 +1469,7 @@
             "chat": "對話",
             "panel": "側面板",
             "bots": "機器人和房間",
+            "computers": "電腦",
             "goals": "目標和迴圈",
             "openInEditor": "在編輯器中開啟",
             "simulator": "模擬器",
@@ -3835,6 +3837,7 @@
             },
             "newBot": "新增機器人",
             "fromTemplate": "從範本建立",
+            "roleFile": "角色檔案",
             "change": "更換",
             "personality": "性格",
             "chooseAnother": "換一張…",
@@ -4277,6 +4280,8 @@
             "renameCategoryTitle": "重新命名分類",
             "namePlaceholder": "分類名稱",
             "emptyName": "請輸入分類名稱",
+            "newChat": "在分類中新增對話",
+            "archiveChats": "封存其中的對話",
             "deleteCategory": "刪除分類",
             "moveToCategory": "智慧分類",
             "moveToUncategorized": "移至未分類"
@@ -7503,7 +7508,12 @@
             "enableDesc": "無人值守循環迭代直至驗證通過",
             "keepOrRevertShort": "保優回退",
             "reviewGateDesc": "由獨立模型把關每次改動的邏輯與品質",
-            "tracksDesc": "在獨立工作樹中並行探索思路"
+            "tracksDesc": "在獨立工作樹中並行探索思路",
+            "limits": "上限",
+            "limitAttempts": "嘗試次數",
+            "limitMinutes": "時長（分鐘）",
+            "limitCost": "花費（美元）",
+            "limitCostDesc": "依 API 價格估算，填 0 則不限"
         },
         "runs": {
             "emptyTitle": "尚無自動駕駛執行紀錄",

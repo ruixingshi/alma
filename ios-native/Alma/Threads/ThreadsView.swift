@@ -705,14 +705,15 @@ struct ThreadsView: View {
         return s
     }
 
-    /// Whether a Lead's chats are folded under it in the list.
-    private func leadFolded(_ id: String, isLead: Bool) -> Bool { leadFlips[id] ?? (isLead && app.foldLeadThreads) }
+    /// Whether a chat's child chats, a Lead's or its forks, are folded under
+    /// it in the list.
+    private func leadFolded(_ id: String) -> Bool { leadFlips[id] ?? app.foldLeadThreads }
 
     /// `items` with each folded Lead's chats left out; a search lists every
     /// match, with no fold to flip.
     private func foldLeads(_ items: [ThreadGrouping.NestedThread], openId: String?, keep: Set<String>) -> [ThreadGrouping.NestedThread] {
         if searching { return items.map { var n = $0; n.kids = 0; return n } }
-        return ThreadGrouping.foldLeads(items, isFolded: { leadFolded($0.thread.id, isLead: $0.isLead) }, openId: openId, keep: keep)
+        return ThreadGrouping.foldLeads(items, isFolded: { leadFolded($0.thread.id) }, openId: openId, keep: keep)
     }
 
     /// Off the main list: a background run nobody favorited or pinned.
@@ -2551,7 +2552,7 @@ struct ThreadsView: View {
         let picked = openId != nil && openId == open
         let look = LineLook(picked: picked, picking: chat.flatMap { c in picking.map { $0.contains(c.thread.id) } },
                             later: chat.map { later[$0.thread.id] != nil } ?? false,
-                            kidsFolded: chat.map { $0.kids > 0 && leadFolded($0.thread.id, isLead: $0.isLead) } ?? false,
+                            kidsFolded: chat.map { $0.kids > 0 && leadFolded($0.thread.id) } ?? false,
                             layout: layout, split: split, today: today, pickMenu: chat.flatMap { pickMenu($0.thread.id) })
         // Every closure below keeps what it names, and naming this page keeps
         // a copy of all of it: once a row, not once a button (postmortem/523).
@@ -2694,7 +2695,7 @@ struct ThreadsView: View {
                         unread: c.unread, working: app.isThreadWorking(t), waiting: app.waitingKind(for: t.id)) {
                 if c.kids > 0 && look.picking == nil {
                     LeadFoldToggle(kids: c.kids, folded: look.kidsFolded) {
-                        withAnimation(Motion.snappy) { page.it.leadFlips[t.id] = !page.it.leadFolded(t.id, isLead: c.isLead) }
+                        withAnimation(Motion.snappy) { page.it.leadFlips[t.id] = !page.it.leadFolded(t.id) }
                     }
                 }
             }

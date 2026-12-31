@@ -318,6 +318,7 @@ type Server struct {
 
 	// G162: boards on Go (with herdr).
 	boards             *board.Service
+	paneMeters         paneMeters                // what cards' agents have spent (autopilot's cost limit)
 	cuDriver           *computeruse.Driver       // G147: herdr open-url's windows, from the screen helper
 	pipStack           *pip.Service              // G164: the PiP stack (nil: Node's)
 	pipCU              *recorder.CUDaemon        // G164: the PiP pump's daemon client

@@ -95,7 +95,7 @@ struct SettingsView: View {
 
     /// How a Lead's child chats show in the list, and whether they notify.
     @ViewBuilder private var leadRows: some View {
-        Toggle("Fold a Lead's chats under it", isOn: Binding(
+        Toggle("Fold child chats under their main chat", isOn: Binding(
             get: { app.foldLeadThreads },
             set: { Haptics.selection(); app.setFoldLeadThreads($0) }
         ))

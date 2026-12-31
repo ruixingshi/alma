@@ -843,6 +843,7 @@
             "title": "技能",
             "auto": "自动",
             "autoDesc": "让 Alma 根据你的消息自动选择最相关的技能。",
+            "pickedDesc": "整个对话只用勾选的技能。只想用一次，就在消息里输入 / 点名。",
             "selectAll": "全选",
             "clearAll": "全不选",
             "bundled": "内置技能",
@@ -1474,6 +1475,7 @@
             "chat": "对话",
             "panel": "侧面板",
             "bots": "机器人和房间",
+            "computers": "电脑",
             "goals": "目标和循环",
             "openInEditor": "在编辑器中打开",
             "simulator": "模拟器",
@@ -3841,6 +3843,7 @@
             },
             "newBot": "新建机器人",
             "fromTemplate": "从模板创建",
+            "roleFile": "角色文件",
             "change": "更换",
             "personality": "性格",
             "chooseAnother": "换一张…",
@@ -4289,6 +4292,8 @@
             "renameCategoryTitle": "重命名分类",
             "namePlaceholder": "分类名称",
             "emptyName": "请输入分类名称",
+            "newChat": "在分类中新建对话",
+            "archiveChats": "归档其中的对话",
             "deleteCategory": "删除分类",
             "moveToCategory": "智能分类",
             "moveToUncategorized": "移至未分类"
@@ -7565,7 +7570,12 @@
             "enableDesc": "无人值守循环迭代直至验证通过",
             "keepOrRevertShort": "保优回退",
             "reviewGateDesc": "由独立模型把关每次改动的逻辑与代码质量",
-            "tracksDesc": "在独立工作树中并行探索不同思路"
+            "tracksDesc": "在独立工作树中并行探索不同思路",
+            "limits": "上限",
+            "limitAttempts": "尝试次数",
+            "limitMinutes": "时长（分钟）",
+            "limitCost": "花费（美元）",
+            "limitCostDesc": "按 API 价格估算，填 0 则不限"
         },
         "runs": {
             "emptyTitle": "暂无自动驾驶运行",

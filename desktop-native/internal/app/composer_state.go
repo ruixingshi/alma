@@ -1004,15 +1004,8 @@ func (a *App) cmpSubmit(key, text string) bool {
 		a.cmpFork(key) // composer_fork_cmd.go
 		return true
 	}
-	if t, sel, changed, ok := a.cmpSkillCommand(key, text); ok {
+	if t, ok := a.cmpSkillCommand(key, text); ok { // composer_fork_cmd.go
 		text = t
-		if changed && key != "" {
-			a.cmpSkillCommandSend(key, text, sel) // composer_fork_cmd.go
-			return true
-		}
-		if changed {
-			a.cmp.skills[key] = &sel // the new thread is made with it
-		}
 	}
 	atts := a.cmpTakeReadyAtts(key, false)
 	if strings.TrimSpace(strings.ToLower(text)) == "/compact" {
